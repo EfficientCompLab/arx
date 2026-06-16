@@ -1,0 +1,9 @@
+build/
+*.bin
+*.npz
+*.o
+*.a
+__pycache__/
+.DS_Store
+models/tinystories/vocab.json
+models/tinystories/merges.txt
