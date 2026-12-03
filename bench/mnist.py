@@ -77,12 +77,13 @@ def main():
     d = np.load(os.path.join(HERE, 'models', 'mnist', 'mnist.npz'))
     xt = d['x_test'].astype(np.float32)
     yt = d['y_test']
+    xc = d['x_train'].astype(np.float32)
     N = len(xt)
 
-    # calibrate activation ranges (MinMax) on first 300 images
+    # calibrate activation ranges (MinMax) on first 300 training images
     m1 = m2 = m3 = 1e-8
     for i in range(300):
-        z1, z2, z3 = forward(xt[i].reshape(1, 28, 28), W)
+        z1, z2, z3 = forward(xc[i].reshape(1, 28, 28), W)
         m1 = max(m1, float(np.abs(z1).max()))
         m2 = max(m2, float(np.abs(z2).max()))
         m3 = max(m3, float(np.abs(z3).max()))
@@ -106,11 +107,11 @@ def main():
 
     acc_i8 = 100.0 * np.mean(logits.argmax(axis=1) == yt)
 
-    NF = 2000
+    NF = N
     cf = sum(int(forward(xt[i].reshape(1, 28, 28), W)[2].argmax()) == int(yt[i]) for i in range(NF))
 
     print(f"MNIST test ({N} images) — real mnist-12 weights through arx/ int8 kernels")
-    print(f"  float reference (numpy, first {NF}) : {100.0 * cf / NF:.2f}%")
+    print(f"  float reference (numpy, all {NF})   : {100.0 * cf / NF:.2f}%")
     print(f"  arx/ int8 (all {N})                : {acc_i8:.2f}%")
 
 
