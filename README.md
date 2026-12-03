@@ -16,5 +16,6 @@ make check       # bit-exact unit tests (or cmake + ctest)
 make mnist       # MNIST int8 accuracy vs onnxruntime
 make intgpt      # FPU-free integer GPT-Neo generator
 make intcharrnn  # FPU-free integer CharRNN generator
+make riscv       # build/riscv/libarx.a for rv32im (CROSS=riscv64-unknown-elf-)
 ```
 Also: `make sqnr` / `asym` / `intmlp` / `intattn`.

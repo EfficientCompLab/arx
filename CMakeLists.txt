@@ -4,7 +4,7 @@ project(arx C)
 set(CMAKE_C_STANDARD 11)
 
 add_library(arx
-    src/math_approx.c src/quant.c src/sigmoid.c src/tanh.c src/relu.c src/matmul.c src/requantize.c src/fullyconnected.c src/convolution.c src/maxpool.c src/lstm.c src/gelu.c src/layernorm.c src/softmax.c)
+    src/math_approx.c src/quant.c src/quant_percentile.c src/sigmoid.c src/tanh.c src/relu.c src/matmul.c src/requantize.c src/fullyconnected.c src/convolution.c src/maxpool.c src/lstm.c src/gelu.c src/layernorm.c src/softmax.c)
 target_include_directories(arx PUBLIC include)
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(arx PRIVATE -ffp-contract=off -Wall -Wextra)  # byte-exact goldens
