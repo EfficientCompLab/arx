@@ -13,7 +13,7 @@ quantize and dequantize (int8 MinMax, percentile, asymmetric, int16, uint8 to in
 ## Build
 ```sh
 make check       # bit-exact unit tests (or cmake + ctest)
-make mnist       # MNIST int8 accuracy vs onnxruntime
+make mnist       # MNIST int8 accuracy vs numpy float reference
 make intgpt      # FPU-free integer GPT-Neo generator
 make intcharrnn  # FPU-free integer CharRNN generator
 make riscv       # build/riscv/libarx.a for rv32im (CROSS=riscv64-unknown-elf-)
